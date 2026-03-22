@@ -68,6 +68,14 @@ console.log(myLibrary);
 
 addBookButton.addEventListener("click", function() {
     modal.classList.add("show");
+
+    const titleError = document.querySelector('#titleError');
+    const authorError = document.querySelector('#authorError');
+    const pagesError = document.querySelector('#pagesError');
+
+    titleError.classList.remove("show");
+    authorError.classList.remove("show");
+    pagesError.classList.remove("show");
 })
 closeModal.addEventListener("click", () => {
     modal.classList.remove("show");
@@ -75,18 +83,57 @@ closeModal.addEventListener("click", () => {
 
 bookForm.addEventListener("submit", e => {
     e.preventDefault();
-    const title = document.querySelector("#title").value;
-    const author = document.querySelector("#author").value;
-    const pages = document.querySelector("#pages").value;
+    if(checkForErrors()) {
 
-    const status = document.querySelector("#status").checked;
-    addBook(title, author, pages, status);
-    console.log(myLibrary);
-    displayBooks();
-
-    modal.classList.remove("show");
-    bookForm.reset();
+        const title = document.querySelector("#title").value;
+        const author = document.querySelector("#author").value;
+        const pages = document.querySelector("#pages").value;
+    
+        const status = document.querySelector("#status").checked;
+        addBook(title, author, pages, status);
+        console.log(myLibrary);
+        displayBooks();
+    
+        modal.classList.remove("show");
+        bookForm.reset();
+    }
 })
+// Shows the corresponding error, or returns true if it is valid
+function checkForErrors() {
+    const title = document.querySelector('#title');
+    const author = document.querySelector('#author');
+    const pages = document.querySelector('#pages');
+    const status = document.querySelector('#status');
 
+    const titleError = document.querySelector('#titleError');
+    const authorError = document.querySelector('#authorError');
+    const pagesError = document.querySelector('#pagesError');
+
+    let isValid = true;
+    if(isEmpty(title)) {
+        console.log("Title is empty");
+        titleError.classList.add("show");
+        titleError.textContent = "Please include a title";
+        isValid = false;
+    }
+    if(isEmpty(author)) {
+        console.log("Author is empty");
+        authorError.classList.add("show");
+        authorError.textContent = "Please include an author";
+        isValid = false;
+    }
+    if(isEmpty(pages)) {
+        console.log("Pages is empty");
+        pagesError.classList.add("show");
+        pagesError.textContent = "Please include a page number";
+        isValid = false;
+    }
+    return isValid;
+}
+function isEmpty(field) {
+    if(field.validity.valueMissing) {
+        return true;
+    }
+}
 //calling function when opened
 displayBooks();

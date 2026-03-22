@@ -20,18 +20,27 @@
         <div class="modalContent">
             <span id="closeModal">&times;</span>
             <div id="formContainer">
-                <form id="bookForm">
+                <form id="bookForm" novalidate>
                     <div>
                         <label for="title">Book Title</label>
-                        <input type="text" name="title" id="title" required>
+                        <div class = "errorSection">
+                            <input type="text" name="title" id="title" required>
+                            <span id="titleError"></span>
+                        </div>
                     </div>
                     <div>
                         <label for="author">Book Author</label>
-                        <input type="text" name="author" id="author" required>
+                        <div class="errorSection">
+                            <input type="text" name="author" id="author" required>
+                            <span id="authorError"></span>
+                        </div>
                     </div>
                     <div>
                         <label for="pages">Pages</label>
-                        <input type="number" name="pages" id="pages" required>
+                        <div class="errorSection">
+                            <input type="number" name="pages" id="pages" required>
+                            <span id="pagesError"></span>
+                        </div>
                     </div>
                     <div id="statusQuestion">
                         <label for="status">Have you read this book?</label>

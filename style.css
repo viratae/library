@@ -126,6 +126,7 @@ button {
     font-size: 20px;
     display: block;
     text-align: right;
+    cursor: pointer;
 }
 form > div {
     display: grid;
@@ -154,4 +155,21 @@ button {
 }
 button:hover{
     border-radius: 12px;
+}
+.errorSection {
+    display: flex;
+    flex-direction: column;
+}
+.errorSection span {
+    display: none;
+    background-color: rgb(195, 17, 17);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 3px 5px;
+    color: white;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    font-size: .7rem;
+}
+.errorSection span.show {
+    display: inline-block;
 }
